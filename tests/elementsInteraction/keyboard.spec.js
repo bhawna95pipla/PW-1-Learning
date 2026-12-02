@@ -13,16 +13,7 @@ test('Keyboard Actions', async({page}) => {
     await page.keyboard.up("Tab");
 
     await page.keyboard.press("Control+V");
-    await page.waitForTimeout(2000);
-
-    await page.keyboard.down("Shift");
-    await page.keyboard.type("xyz");
-    await page.keyboard.up("Shift");
-    
-
-    await page.waitForTimeout(5000);
-    //await expect(await page.locator("[name='password']")).toHaveValue("abcd");
-
+   
 });
 
-//caps
+

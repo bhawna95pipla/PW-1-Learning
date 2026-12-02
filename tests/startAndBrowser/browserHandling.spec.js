@@ -54,6 +54,7 @@ test.only('Browser maximize', async () => {
 
   const context = await browser.newContext({
     viewport: null,
+    deviceScaleFactor: undefined,
   });
 
   const page = await context.newPage();

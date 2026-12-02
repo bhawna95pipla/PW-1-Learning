@@ -1,15 +1,36 @@
 import{test, expect} from '@playwright/test';
 
-test('Handle Input fields', async({page}) => {
+test('Input Handling', async({page}) => {
 
-await page.goto("https://testautomationpractice.blogspot.com/p/playwrightpractice.html");
+    await page.goto("https://testautomationpractice.blogspot.com");
 
-await expect(page.locator("//input[@id='email']")).toBeVisible();
-await expect(page.locator("//input[@id='email']")).toBeEmpty();
-await expect(page.locator("//input[@id='email']")).toBeEditable();
-await expect(page.locator("//input[@id='email']")).toBeEnabled();
+    await page.locator("#name").fill("Sam");
+    const username = await page.locator("#name").inputValue();
+    console.log(username);
 
-await page.fill("//input[@id='email']", "abd@gmail.com");
+    await page.locator("#email").pressSequentially("abcd@gmail");
+   
+    await page.locator("#email").clear();
+    
+});
+
+
+test.only('Validate & Handle TextBox fields', async({page}) => {
+
+await page.goto("https://testautomationpractice.blogspot.com");
+
+await expect(page.locator("#email")).toBeVisible();
+await expect(page.locator("#email")).toBeEmpty();
+await expect(page.locator("#email")).toBeEditable();
+await expect(page.locator("#email")).toBeEnabled();
+
+await page.fill("#email", "abd@gmail.com");
+
+await page.locator("[class*= 'search-input']").focus();
+await page.locator("[class*= 'search-input']").fill("Hello");
+await page.keyboard.press("Enter");
+
+
 });
 
 
@@ -26,7 +47,7 @@ await expect(await page.locator("//input[@value='express']").isChecked()).toBeFa
 });
 
 
-test.only('Handle CheckBox', async({page}) => {
+test('Handle CheckBox', async({page}) => {
 
 await page.goto("https://testautomationpractice.blogspot.com/p/playwrightpractice.html");
 

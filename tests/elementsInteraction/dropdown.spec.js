@@ -4,13 +4,13 @@ test('Dropdown Handle different Methods', async({page}) => {
 
 await page.goto("https://testautomationpractice.blogspot.com/");
 
-await page.locator("#country").selectOption({label: 'China'});
+await page.locator("#country").selectOption({label: 'China'});   // using label visible text
 
-await page.locator("#country").selectOption('Japan');
+await page.locator("#country").selectOption('Japan');            // using visible text
 
-await page.locator("#country").selectOption({value: 'usa'});
+await page.locator("#country").selectOption({value: 'usa'});     // using value
 
-await page.locator("#country").selectOption({index: 4});
+await page.locator("#country").selectOption({index: 4});         // using indexing starting form 0
 
 await page.selectOption("#country",'Germany');
 
