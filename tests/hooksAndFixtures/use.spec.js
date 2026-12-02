@@ -1,21 +1,15 @@
 import {test,expect} from '@playwright/test';
 
-// test('Website Page', async ({ page }) => {
-
-//     await page.goto('/');
-
-// });
-
-
 test.use({
 
-    baseURL : 'http://www.uitestingplayground.com/'
+    baseURL : 'https://demoqa.com/',
+    
 });
 
 test('Website Two Page', async ({ page }) => {
 
     await page.goto('/');
-    await expect(page).toHaveTitle("UI Test Automation Playground");
+    await expect(page).toHaveTitle("demosite");
 });
 
 

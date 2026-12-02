@@ -13,7 +13,7 @@ export default defineConfig({
   
   use: {
    
-    //baseURL: 'https://www.saucedemo.com/',
+   // baseURL: 'https://playwright.dev/',
     trace: 'on-first-retry',
     screenshot : 'on-first-failure',
     video: 'retain-on-first-failure',
