@@ -52,7 +52,7 @@ test('Pagination', async({page}) => {
     console.log("No.of Rows :", await rows.count());
 
     const pages= await page.locator(".pagination li a");
-    console.log("No.of Tables :", await pages.count());
+    console.log("No.of Pages :", await pages.count());
 
     for(let p=0 ; p<await pages.count(); p++){
 
@@ -68,4 +68,18 @@ test('Pagination', async({page}) => {
         console.log(await rowColumn.nth(j).textContent());
     }}};
         
+});
+
+
+test.only('Dynamic Table', async({page}) => {
+
+await page.goto("https://testautomationpractice.blogspot.com/p/playwrightpractice.html");
+
+const table = await page.locator("#taskTable");
+const rows = await table.locator("tr");
+
+const matchedRow = rows.filter({hasText : 'Chrome'});
+//await expect(matchedRow).toHaveCount(1);
+await expect(matchedRow).toContainText("Chrome");
+
 });

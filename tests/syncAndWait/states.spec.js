@@ -1,6 +1,6 @@
 import{test,expect} from '@playwright/test';
 
-test('Different Stated', async({page}) => {
+test('Different States', async({page}) => {
   
     await page.goto("https://www.saucedemo.com/");
 
@@ -42,10 +42,11 @@ test('Attached & Detached State', async({page}) => {
 
     await page.getByRole('button', {name : 'Remove Element'}).click();
     await newElement.waitFor({state : 'detached'});
+
 });
 
 
-test('Hidden & Visible State', async({page}) => {
+test.only('Hidden & Visible State', async({page}) => {
 
     await page.goto("https://www.playwrightautomation.com/practice");
 
@@ -59,7 +60,7 @@ test('Hidden & Visible State', async({page}) => {
 });
 
 
-test.only('Stable State', async({page}) => {
+test('Stable State', async({page}) => {
 
     await page.goto("http://www.uitestingplayground.com/animation");
 

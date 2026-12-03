@@ -47,7 +47,7 @@ await browser.close();
 });
 
 
-test.only('Browser maximize', async () => {
+test('Browser maximize', async () => {
   const browser = await chromium.launch({
     args: ['--start-maximized'],
   });
@@ -65,7 +65,16 @@ test.only('Browser maximize', async () => {
 });
 
 
+test('Page handle', async({page}) => {
 
+await page.goto("https://www.google.com");
+await page.goto("https://www.gmail.com");
+
+await page.goBack();
+await page.waitForTimeout(2000);
+await page.goForward();
+
+});
 
 
 

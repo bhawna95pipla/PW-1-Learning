@@ -19,16 +19,16 @@ console.log(await page.getByRole("button", {name: "Add to cart"}).count());
     
 });
 
-/*
+
 test('Get by label', async({page}) => {
 
     await page.goto("https://www.saucedemo.com/");
 
     await page.getByLabel('Email');
 });
-*/
 
-test('Get by placeholder', async({page}) => {
+
+test.only('Get by placeholder', async({page}) => {
 
     await page.goto("https://www.saucedemo.com/");
 
